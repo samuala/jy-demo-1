@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>招聘申请表单测试页 (多段经历版)</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; max-width: 980px; margin: 20px auto; padding: 20px; background-color: #f5f7fa; color: #333; }
+        .container { background: #fff; padding: 40px; border-radius: 12px; box-shadow: 0 4px 24px rgba(0,0,0,0.06); }
+        h1 { text-align: center; color: #1d1d1f; margin: 0 0 32px; font-weight: 600; font-size: 24px; }
+        .section { margin-bottom: 32px; border: 1px solid #e5e5e5; border-radius: 10px; overflow: hidden; }
+        .section h2 { font-size: 15px; color: #1d1d1f; padding: 14px 20px; background: #fafafa; border-bottom: 1px solid #e5e5e5; margin: 0; font-weight: 600; }
+        .content { padding: 20px; }
+        .form-group { margin-bottom: 16px; }
+        label { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 500; color: #666; }
+        input[type="text"], input[type="email"], textarea { width: 100%; padding: 10px 12px; border: 1px solid #d2d2d7; border-radius: 8px; box-sizing: border-box; font-size: 14px; transition: border-color 0.2s; background: #fff; }
+        input:focus, textarea:focus { border-color: #0071e3; outline: none; }
+        .row { display: flex; gap: 20px; }
+        .col { flex: 1; }
+        .icon-plus-circle { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; border-radius: 50%; background: #0071e3; color: #fff; font-size: 12px; margin-right: 6px; }
+        .f-cp { cursor: pointer; }
+        .f-link { color: #0071e3; font-size: 14px; font-weight: 500; display: inline-flex; align-items: center; }
+        .f-link:hover { text-decoration: underline; }
+        .u-operation-btn, .u-add { margin-top: 12px; padding-left: 20px; }
+        .block { border: 1px solid #e5e5e5; padding: 20px; border-radius: 8px; margin-bottom: 16px; background: #fff; }
+        
+        /* 修复 ant-select 样式，使其看起来像输入框 */
+        .ant-select { border: 1px solid #d2d2d7; border-radius: 8px; padding: 0; min-height: 38px; display: flex; align-items: center; cursor: pointer; background: #fff; position: relative; width: 100%; box-sizing: border-box; }
+        .ant-select-search__field { border: none !important; width: 100%; height: 100%; padding: 10px 12px; border-radius: 8px; outline: none; background: transparent; margin: 0; }
+        .ant-select-selector { width: 100%; padding: 10px 12px; color: #86868b; }
+        
+        .ant-select-dropdown { position: fixed; top: 50%; left: 20px; background: #fff; border: 1px solid #e5e5e5; box-shadow: 0 4px 16px rgba(0,0,0,0.1); border-radius: 8px; z-index: 9999; width: 200px; padding: 6px 0; }
+        .ant-select-dropdown-menu-item, .ant-select-item-option { list-style: none; padding: 8px 16px; cursor: pointer; font-size: 14px; color: #1d1d1f; }
+        .ant-select-dropdown-menu-item:hover, .ant-select-item-option:hover { background: #f5f5f7; }
+        .ant-calendar-picker-input { width: 100%; padding: 10px 12px; border: 1px solid #d2d2d7; border-radius: 8px; font-size: 14px; box-sizing: border-box; }
+        .ant-radio-group-outline { display: flex; gap: 20px; align-items: center; height: 38px; }
+        .ant-radio-wrapper { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: 14px; }
+        .ant-radio-input { width: 18px; height: 18px; accent-color: #0071e3; margin: 0; }
+        .u-date-hitherto { display: block; margin-top: 0; }
+        .u-date-hitherto input { margin-top: 0; }
+        
+        /* 布局微调 */
+        .row { display: flex; gap: 20px; align-items: flex-start; }
+        .col { flex: 1; min-width: 0; }
+        
+        /* 修复日期框高度与边距 */
+        #birthDate { width: 100%; display: block; }
+        #birthDate .ant-calendar-picker-input { margin: 0; }
+        
+        /* 修复性别单选框布局 */
+        .ant-radio-group-outline { display: flex; gap: 24px; align-items: center; min-height: 38px; }
+        
+        /* 针对时间的布局调整：将两个时间框水平排列 */
+        div[id^="resume_education_form_time"], div[id^="resume_work_form_time"], div[id^="resume_project_form_time"] {
+             display: flex; gap: 10px; flex-direction: row !important;
+        }
+        div[id^="resume_education_form_time"] input, div[id^="resume_education_form_time"] span,
+        div[id^="resume_work_form_time"] input, div[id^="resume_work_form_time"] span,
+        div[id^="resume_project_form_time"] input, div[id^="resume_project_form_time"] span {
+            flex: 1; margin: 0; width: 100%;
+        }
+        
+        .u-date-hitherto { width: 100%; display: block; margin: 0; }
+        .u-date-hitherto input { margin: 0; width: 100%; }
+    <link rel="preconnect" href="http://127.0.0.1:8000">
+    <link rel="preconnect" href="https://campus.163.com">
+</head>
+<body>
+<div class="container">
+    <h1>在线职位申请 - 动态表单测试</h1>
+
+    <div class="section">
+        <h2>1. 个人信息</h2>
+        <div class="content">
+            <div class="row">
+                <div class="col form-group">
+                    <label for="name">姓名</label>
+                    <input type="text" id="name" placeholder="姓名">
+                </div>
+                <div class="col form-group">
+                    <label for="email">邮箱</label>
+                    <input type="email" id="email" placeholder="邮箱">
+                </div>
+                <div class="col form-group">
+                    <label for="mobile">手机</label>
+                    <input type="text" id="mobile" placeholder="手机">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col form-group">
+                    <label for="birthDate">出生日期</label>
+                    <span id="birthDate" class="ant-calendar-picker" style="width:100%"><div><input readonly placeholder="yyyy-mm-dd" class="ant-calendar-picker-input ant-input" value=""></div></span>
+                </div>
+                <div class="col form-group">
+                    <label for="gender">性别</label>
+                    <div class="ant-radio-group ant-radio-group-outline" id="gender">
+                        <label class="ant-radio-wrapper"><span class="ant-radio"><input type="radio" class="ant-radio-input" value="0"><span class="ant-radio-inner"></span></span><span>男</span></label>
+                        <label class="ant-radio-wrapper"><span class="ant-radio"><input type="radio" class="ant-radio-input" value="1"><span class="ant-radio-inner"></span></span><span>女</span></label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section" id="education">
+        <h2>2. 教育经历</h2>
+        <div class="content" id="education-list"></div>
+        <div class="u-operation-btn"><span class="f-cp f-link"><i class="anticon anticon-plus-circle icon-plus-circle"></i>添加教育经历</span></div>
+    </div>
+
+    <div class="section" id="work">
+        <h2>3. 工作/实习经历</h2>
+        <div class="content" id="work-list"></div>
+        <div class="u-add"><i class="anticon anticon-plus-circle icon-plus-circle f-link f-cp"></i></div>
+    </div>
+
+    <div class="section" id="project">
+        <h2>4. 项目经历</h2>
+        <div class="content" id="project-list"></div>
+        <div class="u-add"><i class="anticon anticon-plus-circle icon-plus-circle f-link f-cp"></i></div>
+    </div>
+
+    <div class="section">
+        <h2>5. 其他</h2>
+        <div class="content">
+            <div class="form-group">
+                <label for="summary">自我评价</label>
+                <textarea id="summary"></textarea>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+let eduIndex = 0;
+let workIndex = 0;
+let projIndex = 0;
+
+function addEducation() {
+    const list = document.getElementById('education-list');
+    const wrap = document.createElement('div');
+    wrap.className = 'block';
+    wrap.innerHTML = `
+        <div class="row">
+            <div class="col form-group">
+                <label>学校</label>
+                <div id="resume_education_form_schoolId[${eduIndex}]" class="ant-select"><input class="ant-select-search__field"></div>
+            </div>
+            <div class="col form-group">
+                <label>学院</label>
+                <input id="resume_education_form_academyName[${eduIndex}]" type="text">
+            </div>
+            <div class="col form-group">
+                <label>专业</label>
+                <input id="resume_education_form_majorName[${eduIndex}]" type="text">
+            </div>
+        </div>
+        <div class="row">
+            <div class="col form-group">
+                <label>学历</label>
+                <div id="resume_education_form_degree[${eduIndex}]" class="ant-select"><div class="ant-select-selector">选择学历</div></div>
+            </div>
+            <div class="col form-group">
+                <label>班级排名</label>
+                <div id="resume_education_form_classRank[${eduIndex}]" class="ant-select"><div class="ant-select-selector">选择排名</div></div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col form-group" id="resume_education_form_time[${eduIndex}]">
+                <label>时间</label>
+                <input placeholder="YYYY-MM">
+                <span class="u-date-hitherto"><input placeholder="YYYY-MM"></span>
+            </div>
+        </div>
+    `;
+    list.appendChild(wrap);
+    eduIndex++;
+}
+
+function addWork() {
+    const list = document.getElementById('work-list');
+    const wrap = document.createElement('div');
+    wrap.className = 'block';
+    wrap.innerHTML = `
+        <div class="row">
+            <div class="col form-group">
+                <label>公司</label>
+                <div id="resume_work_form_companyName[${workIndex}]" class="ant-select"><input class="ant-select-search__field"></div>
+            </div>
+            <div class="col form-group">
+                <label>部门</label>
+                <input id="resume_work_form_departmentName[${workIndex}]" type="text">
+            </div>
+            <div class="col form-group">
+                <label>职位</label>
+                <input id="resume_work_form_positionName[${workIndex}]" type="text">
+            </div>
+        </div>
+        <div class="row" id="resume_work_form_time[${workIndex}]">
+            <div class="col form-group">
+                <label>开始</label>
+                <input placeholder="YYYY-MM">
+            </div>
+            <div class="col form-group">
+                <label>结束</label>
+                <span class="u-date-hitherto"><input placeholder="YYYY-MM"></span>
+            </div>
+        </div>
+        <div class="form-group">
+            <label>职责</label>
+            <textarea id="resume_work_form_duty[${workIndex}]" rows="3"></textarea>
+        </div>
+    `;
+    list.appendChild(wrap);
+    workIndex++;
+}
+
+function addProject() {
+    const list = document.getElementById('project-list');
+    const wrap = document.createElement('div');
+    wrap.className = 'block';
+    wrap.innerHTML = `
+        <div class="row">
+            <div class="col form-group">
+                <label>项目名称</label>
+                <input id="resume_project_form_projectName[${projIndex}]" type="text">
+            </div>
+            <div class="col form-group" id="resume_project_form_time[${projIndex}]">
+                <label>项目时间</label>
+                <input placeholder="YYYY-MM">
+                <span class="u-date-hitherto"><input placeholder="YYYY-MM"></span>
+            </div>
+        </div>
+        <div class="form-group">
+            <label>项目描述</label>
+            <textarea id="resume_project_form_description[${projIndex}]" rows="3"></textarea>
+        </div>
+    `;
+    list.appendChild(wrap);
+    projIndex++;
+}
+
+document.querySelector('#education .u-operation-btn').addEventListener('click', addEducation);
+document.querySelector('#work .u-add').addEventListener('click', addWork);
+document.querySelector('#project .u-add').addEventListener('click', addProject);
+
+addEducation();
+addWork();
+addProject();
+</script>
+
+</body>
+</html>

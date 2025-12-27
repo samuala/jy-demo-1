@@ -1,0 +1,28 @@
+# LLM API Configuration Template
+# 请在此文件中填入你的大模型 API 配置信息
+# 填好后，请将此文件重命名为 config.yaml
+
+# -----------------------------------------------------------------------------
+# 1. API 基础配置 (DeepSeek 示例)
+# -----------------------------------------------------------------------------
+# 提供商 
+llm_provider: "deepseek"
+
+# API 密钥 (在 https://platform.deepseek.com/ 申请)
+api_key: "sk-18227a9a198c4cd9bb09b36d3e09d013" 
+
+# DeepSeek 官方 API 地址
+base_url: "https://api.deepseek.com"
+
+# 模型名称
+# deepseek-chat (V3), deepseek-coder 等
+model_name: "deepseek-chat"
+
+# -----------------------------------------------------------------------------
+# 2. 生成参数配置
+# -----------------------------------------------------------------------------
+# 温度 (Temperature): 0.0 - 1.0
+temperature: 0.1
+
+# 最大生成 Token 数
+max_tokens: 4000

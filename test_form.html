@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>招聘申请表单测试页</title>
+    <style>
+        body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 20px; background-color: #f4f6f8; }
+        .container { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        h1 { text-align: center; color: #333; }
+        .section { margin-bottom: 30px; border-bottom: 1px solid #eee; padding-bottom: 20px; }
+        .section h2 { font-size: 18px; color: #555; margin-bottom: 15px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: 500; color: #444; }
+        input[type="text"], input[type="email"], input[type="tel"], input[type="number"], textarea, select {
+            width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; font-size: 14px;
+        }
+        input:focus, textarea:focus, select:focus { border-color: #007bff; outline: none; }
+        textarea { height: 100px; resize: vertical; }
+        .row { display: flex; gap: 20px; }
+        .col { flex: 1; }
+        button.submit-btn { width: 100%; padding: 12px; background-color: #007bff; color: white; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; }
+        button.submit-btn:hover { background-color: #0056b3; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>在线职位申请 - 高级软件工程师</h1>
+    
+    <form id="job-application-form">
+        <!-- 基本信息 -->
+        <div class="section">
+            <h2>基本信息 (Basic Info)</h2>
+            <div class="row">
+                <div class="col form-group">
+                    <label for="fullName">姓名 *</label>
+                    <input type="text" id="fullName" name="fullName" placeholder="请输入您的真实姓名" required>
+                </div>
+                <div class="col form-group">
+                    <label for="gender">性别</label>
+                    <select id="gender" name="gender">
+                        <option value="">请选择</option>
+                        <option value="male">男</option>
+                        <option value="female">女</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col form-group">
+                    <label for="email">电子邮箱 *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="col form-group">
+                    <label for="phone">联系电话 *</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="currentCity">所在城市</label>
+                <input type="text" id="currentCity" name="city">
+            </div>
+
+            <div class="form-group">
+                <label for="selfSummary">个人总结</label>
+                <textarea id="selfSummary" name="summary" placeholder="简要介绍您的优势..."></textarea>
+            </div>
+        </div>
+
+        <!-- 教育经历 -->
+        <div class="section">
+            <h2>最高学历 (Education)</h2>
+            <div class="row">
+                <div class="col form-group">
+                    <label for="schoolName">学校名称</label>
+                    <input type="text" id="schoolName" name="school">
+                </div>
+                <div class="col form-group">
+                    <label for="major">主修专业</label>
+                    <input type="text" id="major" name="major">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col form-group">
+                    <label for="degree">学历/学位</label>
+                    <select id="degree" name="degree">
+                        <option value="">请选择</option>
+                        <option value="bachelor">本科</option>
+                        <option value="master">硕士</option>
+                        <option value="phd">博士</option>
+                        <option value="other">其他</option>
+                    </select>
+                </div>
+                <div class="col form-group">
+                    <label for="gradDate">毕业时间</label>
+                    <input type="date" id="gradDate" name="graduation_date">
+                </div>
+            </div>
+        </div>
+
+        <!-- 工作经历 -->
+        <div class="section">
+            <h2>最近一份工作 (Latest Work Experience)</h2>
+            <div class="form-group">
+                <label for="companyName">公司名称</label>
+                <input type="text" id="companyName" name="company">
+            </div>
+            <div class="form-group">
+                <label for="jobTitle">职位名称</label>
+                <input type="text" id="jobTitle" name="position">
+            </div>
+            <div class="form-group">
+                <label for="workDesc">工作职责与业绩</label>
+                <textarea id="workDesc" name="work_description" placeholder="请描述您的主要工作内容和成就..."></textarea>
+            </div>
+        </div>
+        
+        <!-- 项目经历 -->
+        <div class="section">
+            <h2>核心项目 (Key Project)</h2>
+            <div class="form-group">
+                <label for="projectName">项目名称</label>
+                <input type="text" id="projectName" name="project_name">
+            </div>
+             <div class="form-group">
+                <label for="projectRole">担任角色</label>
+                <input type="text" id="projectRole" name="project_role">
+            </div>
+            <div class="form-group">
+                <label for="projectDesc">项目描述</label>
+                <textarea id="projectDesc" name="project_description" placeholder="项目背景、难点与您的贡献..."></textarea>
+            </div>
+        </div>
+
+        <button type="submit" class="submit-btn">提交申请</button>
+    </form>
+</div>
+
+</body>
+</html>
+
